@@ -23,6 +23,10 @@ jobs:
 
       - run: npm ci
 
+      # The installed SDK, its vendored LAB original and every release member come
+      # from one signed Connect publisher run (npm provenance and Sigstore).
+      - run: npm run check:sdk
+
       # Typecheck, lint, tests and the production builds.
       - run: npm run check
 

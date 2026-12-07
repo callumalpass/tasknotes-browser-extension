@@ -92,6 +92,24 @@ to the release for manual submission.
 The Web Store step signs in to Google without a stored key: only `release.yml`, run for a
 `v*` tag in the `chrome-web-store` environment, may act as the publisher's service account.
 
+### The mdbase SDK
+
+The production SDK is an exact npm version of `@mdbase-dev/sdk`. The LAB SDK is the
+signed original from the same release, vendored as `vendor/mdbase-dev-sdk-lab-<version>.tgz`
+with its Sigstore bundle. mdbase Cloud Ops' SDK repin bot moves both together; don't
+edit them by hand.
+
+`npm run check:sdk` (run by both workflows before anything is built) checks that the SDK,
+the LAB original and every other package of that release installed here were published by
+one run of Connect's publisher, from one commit. It accepts two publishers:
+
+- the unified `publish-npm.yml`, only from exactly `refs/tags/v<version>` of a stable
+  version, with the provenance commit equal to the package's `mdbaseRelease.commit`;
+- the legacy `publish-sdk-npm.yml`, for releases up to 0.9.14, from `main` or
+  `refs/tags/v<version>`.
+
+`npm test` runs the same checks offline against the installed tree.
+
 ### How it fits together
 
 - `src/popup/`: the capture popup (Preact).

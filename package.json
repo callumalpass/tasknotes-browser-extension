@@ -17,6 +17,7 @@
     "build:firefox": "node scripts/build.mjs --browser firefox",
     "package": "node scripts/package.mjs",
     "test": "vitest run",
+    "check:sdk": "node scripts/sdk-intake.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm test && npm run build"

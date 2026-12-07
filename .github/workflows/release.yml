@@ -30,6 +30,7 @@ jobs:
           fi
 
       - run: npm ci
+      - run: npm run check:sdk
       - run: npm run check
       - run: npm run package
 
